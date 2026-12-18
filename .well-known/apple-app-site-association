@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["76W42P6727.com.kadenwilson.reelist"],
+        "components": [
+          { "/": "/l/*", "comment": "Shared list copies" },
+          { "/": "/o/*", "comment": "Shared titles and people" }
+        ]
+      }
+    ]
+  }
+}
