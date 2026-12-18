@@ -14,35 +14,47 @@
 <footer>The list travels inside the link itself and is never sent to this site.<br>
 This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>
 <script>
-(function () {
+(async function () {
   var frag = location.hash.slice(1);
   function fail() { document.getElementById("error").hidden = false; document.getElementById("open").hidden = true; }
+  function bytes(b64) {
+    var b = b64.replace(/-/g, "+").replace(/_/g, "/");
+    while (b.length % 4) b += "=";
+    return Uint8Array.from(atob(b), function (c) { return c.charCodeAt(0); });
+  }
   if (!frag) return fail();
   var data;
   try {
-    var b = frag.replace(/-/g, "+").replace(/_/g, "/");
-    while (b.length % 4) b += "=";
-    var bytes = Uint8Array.from(atob(b), function (c) { return c.charCodeAt(0); });
-    data = JSON.parse(new TextDecoder().decode(bytes));
+    if (frag.indexOf("z.") === 0) {
+      var stream = new Blob([bytes(frag.slice(2))]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+      data = JSON.parse(await new Response(stream).text());
+      data.i = (data.i || []).map(function (code) { return { t: code[0] === "t" ? "tv" : "movie", id: +code.slice(1) }; });
+    } else {
+      data = JSON.parse(new TextDecoder().decode(bytes(frag)));
+    }
   } catch (e) { return fail(); }
   if (!data || typeof data.n !== "string" || !Array.isArray(data.i)) return fail();
-  document.title = data.n + " · kernel.";
-  document.getElementById("name").textContent = data.n;
-  document.getElementById("count").textContent = data.i.length + (data.i.length === 1 ? " title" : " titles");
+  var who = typeof data.o === "string" && data.o ? data.o : null;
+  var name = who ? who + (/s$/i.test(who) ? "' " : "'s ") + data.n : data.n;
+  document.title = name + " · kernel.";
+  document.getElementById("name").textContent = name;
+  document.getElementById("count").textContent = data.i.length + (data.i.length === 1 ? " title" : " titles") +
+    (who ? " · shared by " + who : "");
   document.getElementById("open").href = "reelist://list#" + frag;
   var grid = document.getElementById("grid");
   data.i.slice(0, 200).forEach(function (item) {
+    if (!item.n) return;   // short links carry IDs only; the app shows the posters
     var fig = document.createElement("figure");
     if (typeof item.p === "string" && /^\/[A-Za-z0-9_\-]+\.(jpg|png)$/.test(item.p)) {
       var img = document.createElement("img");
-      img.loading = "lazy"; img.alt = String(item.n || "");
+      img.loading = "lazy"; img.alt = String(item.n);
       img.src = "https://image.tmdb.org/t/p/w342" + item.p;
       fig.appendChild(img);
     } else {
       var blank = document.createElement("div"); blank.className = "blank"; fig.appendChild(blank);
     }
     var cap = document.createElement("figcaption");
-    cap.textContent = String(item.n || "") + (item.y ? " (" + String(item.y).slice(0, 4) + ")" : "");
+    cap.textContent = String(item.n) + (item.y ? " (" + String(item.y).slice(0, 4) + ")" : "");
     fig.appendChild(cap);
     grid.appendChild(fig);
   });

@@ -5,11 +5,11 @@
 body { background: var(--midnight); color: var(--cream); font-family: "Plex", system-ui, sans-serif;
   min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 48px 20px; }
 main { width: 100%; max-width: 560px; }
-.wordmark { font: 900 56px/1 ui-rounded, system-ui, sans-serif; letter-spacing: -0.04em; color: var(--butter); }
+.wordmark { font: 900 56px/1 "Helvetica Neue", system-ui, sans-serif; letter-spacing: -0.04em; color: var(--butter); }
 .wordmark span { display:inline-block; width:.17em; height:.17em; background: var(--butter);
   border-radius: .09em .09em .09em 0; margin-left:.03em; }
 .mark { width: 72px; height: 66px; background: var(--butter); -webkit-mask: url(mark.svg) center/contain no-repeat; mask: url(mark.svg) center/contain no-repeat; margin-bottom: 18px; }
-h1 { font: 900 34px/1.1 ui-rounded, system-ui, sans-serif; letter-spacing: -0.03em; margin: 6px 0 4px; }
+h1 { font: 900 34px/1.1 "Helvetica Neue", system-ui, sans-serif; letter-spacing: -0.03em; margin: 6px 0 4px; }
 p { line-height: 1.5; opacity: .8; }
 .btn { display: block; text-align: center; padding: 15px; border-radius: 999px; font-weight: 700; text-decoration: none; margin-top: 12px; }
 .btn.primary { background: var(--butter); color: var(--midnight); }

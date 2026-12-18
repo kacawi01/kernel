@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shared on kernel.</title><meta name="robots" content="noindex">
+<base href="../"><link rel="stylesheet" href="style.css"></head>
+<body><main>
+  <div class="wordmark" style="font-size:32px">kernel<span></span></div>
+  <h1 id="name">Something to watch</h1>
+  <p id="desc">Someone shared this with you on kernel.</p>
+  <a class="btn primary" id="open" href="#">Open in kernel.</a>
+  <a class="btn ghost" href="./">Get kernel.</a>
+  <p id="error" hidden>This link looks incomplete. Ask whoever sent it to share it again.</p>
+</main>
+<footer>This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>
+<script>
+(function () {
+  var path = location.hash.slice(1);
+  var title = /^title\/(movie|tv)\/\d+$/.test(path), person = /^person\/\d+$/.test(path);
+  if (!title && !person) { document.getElementById("error").hidden = false; document.getElementById("open").hidden = true; return; }
+  document.getElementById("name").textContent = person ? "A person to check out" : (path.indexOf("/tv/") > 0 ? "A show to watch" : "A movie to watch");
+  document.getElementById("open").href = "reelist://" + path;
+})();
+</script>
+</body></html>
