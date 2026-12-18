@@ -1,15 +1,13 @@
-@font-face { font-family: "Plex"; src: url("fonts/IBMPlexSans-Regular.otf"); font-weight: 400; }
-@font-face { font-family: "Plex"; src: url("fonts/IBMPlexSans-Bold.otf"); font-weight: 700; }
 :root { --butter:#e5bc48; --midnight:#23221d; --cream:#fffbeb; --curtain:#bc3b31; }
 * { box-sizing: border-box; margin: 0; }
-body { background: var(--midnight); color: var(--cream); font-family: "Plex", system-ui, sans-serif;
+body { background: var(--midnight); color: var(--cream); font-family: -apple-system, system-ui, sans-serif;
   min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 48px 20px; }
 main { width: 100%; max-width: 560px; }
-.wordmark { font: 900 56px/1 "Helvetica Neue", system-ui, sans-serif; letter-spacing: -0.04em; color: var(--butter); }
+.wordmark { font: 900 56px/1 -apple-system, system-ui, sans-serif; letter-spacing: -0.04em; color: var(--butter); }
 .wordmark span { display:inline-block; width:.17em; height:.17em; background: var(--butter);
   border-radius: .09em .09em .09em 0; margin-left:.03em; }
 .mark { width: 72px; height: 66px; background: var(--butter); -webkit-mask: url(mark.svg) center/contain no-repeat; mask: url(mark.svg) center/contain no-repeat; margin-bottom: 18px; }
-h1 { font: 900 34px/1.1 "Helvetica Neue", system-ui, sans-serif; letter-spacing: -0.03em; margin: 6px 0 4px; }
+h1 { font: 900 34px/1.1 -apple-system, system-ui, sans-serif; letter-spacing: -0.03em; margin: 6px 0 4px; }
 p { line-height: 1.5; opacity: .8; }
 .btn { display: block; text-align: center; padding: 15px; border-radius: 999px; font-weight: 700; text-decoration: none; margin-top: 12px; }
 .btn.primary { background: var(--butter); color: var(--midnight); }
@@ -21,9 +19,9 @@ p { line-height: 1.5; opacity: .8; }
 .meta { font-size: 14px; opacity: .6; }
 footer { margin-top: 48px; font-size: 12px; opacity: .5; text-align: center; max-width: 560px; line-height: 1.5; }
 main.doc h1 { font-size: 30px; margin: 18px 0 6px; }
-main.doc h2 { font: 900 18px/1.2 "Helvetica Neue", system-ui, sans-serif; margin: 26px 0 6px; color: var(--butter); }
+main.doc h2 { font: 900 18px/1.2 -apple-system, system-ui, sans-serif; margin: 26px 0 6px; color: var(--butter); }
 main.doc p, main.doc li { opacity: .85; margin-top: 6px; }
 main.doc ul { padding-left: 20px; }
 main.doc a, footer a { color: var(--butter); }
-.back { font: 900 22px/1 "Helvetica Neue", system-ui, sans-serif; text-decoration: none; letter-spacing: -0.03em; }
+.back { font: 900 22px/1 -apple-system, system-ui, sans-serif; text-decoration: none; letter-spacing: -0.03em; }
 .updated { font-size: 13px; opacity: .6 !important; }
