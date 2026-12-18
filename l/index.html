@@ -40,7 +40,7 @@ This product uses the TMDB API but is not endorsed or certified by TMDB.</footer
   document.getElementById("name").textContent = name;
   document.getElementById("count").textContent = data.i.length + (data.i.length === 1 ? " title" : " titles") +
     (who ? " · shared by " + who : "");
-  document.getElementById("open").href = "reelist://list#" + frag;
+  document.getElementById("open").href = "kernel://list#" + frag;
   var grid = document.getElementById("grid");
   data.i.slice(0, 200).forEach(function (item) {
     if (!item.n) return;   // short links carry IDs only; the app shows the posters

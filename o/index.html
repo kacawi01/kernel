@@ -17,7 +17,7 @@
   var title = /^title\/(movie|tv)\/\d+$/.test(path), person = /^person\/\d+$/.test(path);
   if (!title && !person) { document.getElementById("error").hidden = false; document.getElementById("open").hidden = true; return; }
   document.getElementById("name").textContent = person ? "A person to check out" : (path.indexOf("/tv/") > 0 ? "A show to watch" : "A movie to watch");
-  document.getElementById("open").href = "reelist://" + path;
+  document.getElementById("open").href = "kernel://" + path;
 })();
 </script>
 </body></html>
