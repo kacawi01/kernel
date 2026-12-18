@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A list on kernel.</title><meta name="robots" content="noindex">
+<base href="../"><link rel="stylesheet" href="style.css"></head>
+<body><main>
+  <div class="wordmark" style="font-size:32px">kernel<span></span></div>
+  <h1 id="name">A shared list</h1>
+  <div class="meta" id="count"></div>
+  <a class="btn primary" id="open" href="#">Open in kernel.</a>
+  <a class="btn ghost" href="./">Get kernel.</a>
+  <div class="grid" id="grid"></div>
+  <p id="error" hidden>This link looks incomplete. Ask whoever sent it to share it again.</p>
+</main>
+<footer>The list travels inside the link itself and is never sent to this site.<br>
+This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>
+<script>
+(function () {
+  var frag = location.hash.slice(1);
+  function fail() { document.getElementById("error").hidden = false; document.getElementById("open").hidden = true; }
+  if (!frag) return fail();
+  var data;
+  try {
+    var b = frag.replace(/-/g, "+").replace(/_/g, "/");
+    while (b.length % 4) b += "=";
+    var bytes = Uint8Array.from(atob(b), function (c) { return c.charCodeAt(0); });
+    data = JSON.parse(new TextDecoder().decode(bytes));
+  } catch (e) { return fail(); }
+  if (!data || typeof data.n !== "string" || !Array.isArray(data.i)) return fail();
+  document.title = data.n + " · kernel.";
+  document.getElementById("name").textContent = data.n;
+  document.getElementById("count").textContent = data.i.length + (data.i.length === 1 ? " title" : " titles");
+  document.getElementById("open").href = "reelist://list#" + frag;
+  var grid = document.getElementById("grid");
+  data.i.slice(0, 200).forEach(function (item) {
+    var fig = document.createElement("figure");
+    if (typeof item.p === "string" && /^\/[A-Za-z0-9_\-]+\.(jpg|png)$/.test(item.p)) {
+      var img = document.createElement("img");
+      img.loading = "lazy"; img.alt = String(item.n || "");
+      img.src = "https://image.tmdb.org/t/p/w342" + item.p;
+      fig.appendChild(img);
+    } else {
+      var blank = document.createElement("div"); blank.className = "blank"; fig.appendChild(blank);
+    }
+    var cap = document.createElement("figcaption");
+    cap.textContent = String(item.n || "") + (item.y ? " (" + String(item.y).slice(0, 4) + ")" : "");
+    fig.appendChild(cap);
+    grid.appendChild(fig);
+  });
+})();
+</script>
+</body></html>
